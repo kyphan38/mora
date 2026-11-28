@@ -77,8 +77,24 @@ const BLOCKS: { title: string; lines: string[] }[] = [
     ],
   },
   {
-    title: 'keys',
-    lines: ['space play or pause · enter done · s skip break · n tasks · q park a thought · z zen · m mute · h history · ? settings'],
+    title: 'shortcuts',
+    lines: [
+      'For a keyboard. One-letter keys work on the clock screen, when no panel is open and you are not typing.',
+      'Space: play or pause.',
+      'Enter: done, ends the block.',
+      's: skip the break.',
+      'n: tasks.',
+      'q: park a thought.',
+      'z: zen. Esc: leave zen.',
+      'm: mute.',
+      'h: history.',
+      '?: settings.',
+      '[ and ]: previous or next scene.',
+      'Ring selected (before you start), arrow keys: 5 minutes more or less.',
+      'Custom length box, Enter: set it. Esc: cancel.',
+      'Next step box, Enter or Esc: finish typing.',
+      'Esc: close the open panel.',
+    ],
   },
 ];
 
