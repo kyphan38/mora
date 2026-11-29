@@ -12,7 +12,9 @@
     "rules": "node scripts/rules.mjs",
     "emu": "npm run rules -- --emu && firebase emulators:start --config firebase.emu.json --only auth,firestore,storage --project demo-mora",
     "dev:emu": "VITE_USE_EMULATORS=1 vite",
-    "test:emu": "npm run rules -- --emu && VITE_USE_EMULATORS=1 firebase emulators:exec --config firebase.emu.json --only auth,firestore,storage --project demo-mora 'vitest run --config vitest.emu.config.ts'"
+    "test:emu": "npm run rules -- --emu && VITE_USE_EMULATORS=1 firebase emulators:exec --config firebase.emu.json --only auth,firestore,storage --project demo-mora 'vitest run --config vitest.emu.config.ts'",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test"
   },
   "dependencies": {
     "firebase": "^12.19.0",
