@@ -8,3 +8,8 @@ Read `context.md` first. Keep it current when the structure or the rules change.
 - Pure logic goes in `src/core/` (with tests). Store state goes in the matching slice in
   `src/store/slices/`. `src/platform/` holds browser and Firebase adapters only and never
   imports the store.
+
+## Map
+- Pure domain & timer math: `src/core/`, tests in `src/test/` (`npm run test:emu` for `firestore.rules`).
+- State & UI: `src/store/slices/`, `src/ui/`, motion hooks in `src/hooks/{usePresence,useFlip}.ts`.
+- Cloud Functions (live session sync with logi): `functions/src/live.ts`.
