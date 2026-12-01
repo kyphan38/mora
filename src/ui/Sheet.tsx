@@ -172,7 +172,7 @@ export function Sheet({
       />
       <div
         ref={panel}
-        className={`relative max-h-[85dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-t-[10px] border border-line bg-surface px-5 pt-5 pb-[calc(env(safe-area-inset-bottom)+20px)] backdrop-blur-xl md:rounded-[10px] md:pb-5 ${anim('sheet-up', 'sheet-down')}`}
+        className={`relative max-h-[85dvh] w-full max-w-lg overflow-y-auto overflow-x-hidden overscroll-x-none overscroll-contain rounded-t-[10px] border border-line bg-surface px-5 pt-5 pb-[calc(env(safe-area-inset-bottom)+20px)] backdrop-blur-xl md:rounded-[10px] md:pb-5 ${anim('sheet-up', 'sheet-down')}`}
         data-testid={leaving ? undefined : testId}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
