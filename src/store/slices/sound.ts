@@ -35,4 +35,10 @@ export const soundSlice: Slice<SoundSlice> = (set) => ({
     })),
   muted: false,
   setMuted: (b) => set({ muted: b }),
+  musicUpload: null,
+  musicUploadError: null,
+  setMusicUpload: (musicUpload) => set({ musicUpload }),
+  setMusicUploadProgress: (progress) =>
+    set((s) => (s.musicUpload ? { musicUpload: { ...s.musicUpload, progress } } : {})),
+  setMusicUploadError: (musicUploadError) => set({ musicUploadError }),
 });

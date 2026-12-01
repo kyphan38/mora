@@ -112,6 +112,7 @@ export const linkSlice: Slice<LinkSlice> = (set, get) => ({
     if (p.phase !== undefined) update.phase = p.phase;
     if (p.lastFocusSec !== undefined) update.lastFocusSec = p.lastFocusSec;
     if (p.focusStartedAt !== undefined) update.focusStartedAt = p.focusStartedAt;
+    if (p.lastSessionId !== undefined) update.lastSessionId = p.lastSessionId;
     if (p.notes !== undefined) update.notes = p.notes;
     if (p.cycleCount !== undefined) update.cycleCount = p.cycleCount;
     if (p.longBreak !== undefined) update.longBreak = p.longBreak;

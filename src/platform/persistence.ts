@@ -20,6 +20,7 @@ export interface PersistedState {
   phase?: Phase;
   lastFocusSec?: number;
   focusStartedAt?: number | null;
+  lastSessionId?: string | null;
   notes?: Note[];
   cycleCount?: number;
   longBreak?: boolean;
@@ -34,6 +35,8 @@ export interface PersistedState {
 export interface StorageAdapter {
   load(): Promise<PersistedState | null>;
   save(state: PersistedState): Promise<void>;
+  /** Synchronous write for pagehide/unload handlers where async promises may not settle. */
+  saveSync?(state: PersistedState): void;
 }
 
 export function createMemoryAdapter(seed?: PersistedState | null): StorageAdapter {
@@ -45,10 +48,20 @@ export function createMemoryAdapter(seed?: PersistedState | null): StorageAdapte
     async save(state) {
       data = JSON.parse(JSON.stringify(state));
     },
+    saveSync(state) {
+      data = JSON.parse(JSON.stringify(state));
+    },
   };
 }
 
 export function createLocalStorageAdapter(key = 'mora-state'): StorageAdapter {
+  const writeSync = (state: PersistedState) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(state));
+    } catch {
+      // Private mode or storage quota full.
+    }
+  };
   return {
     async load() {
       try {
@@ -60,8 +73,9 @@ export function createLocalStorageAdapter(key = 'mora-state'): StorageAdapter {
       }
     },
     async save(state) {
-      localStorage.setItem(key, JSON.stringify(state));
+      writeSync(state);
     },
+    saveSync: writeSync,
   };
 }
 
@@ -85,6 +99,7 @@ export function toPersisted(s: {
   phase?: Phase;
   lastFocusSec?: number;
   focusStartedAt?: number | null;
+  lastSessionId?: string | null;
   notes?: Note[];
   cycleCount?: number;
   longBreak?: boolean;
@@ -112,6 +127,7 @@ export function toPersisted(s: {
     phase: s.phase ?? 'focus',
     lastFocusSec: s.lastFocusSec ?? 0,
     focusStartedAt: s.focusStartedAt ?? null,
+    lastSessionId: s.lastSessionId ?? null,
     notes: s.notes ?? [],
     cycleCount: s.cycleCount ?? 0,
     longBreak: s.longBreak ?? false,

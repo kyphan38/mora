@@ -74,6 +74,7 @@ export const timerSlice: Slice<TimerSlice> = (set, get) => ({
       phase: 'focus',
       runSyncAt: null,
       focusStartedAt: null,
+      lastSessionId: null,
     });
   },
   setIsRunning: (b) => {
@@ -155,6 +156,7 @@ export const timerSlice: Slice<TimerSlice> = (set, get) => ({
       elapsedSec: 0,
       phase: 'focus',
       focusStartedAt: null,
+      lastSessionId: null,
     });
   },
   // --- Pomodoro actions ---
@@ -222,6 +224,7 @@ export const timerSlice: Slice<TimerSlice> = (set, get) => ({
       ...(get().longBreak ? { cycleCount: 0 } : {}),
       phase: 'break',
       elapsedSec: 0,
+      lastSessionId: null,
       ...run(true),
     });
   },
@@ -244,6 +247,7 @@ export const timerSlice: Slice<TimerSlice> = (set, get) => ({
       elapsedSec: 0,
       ...run(false),
       focusStartedAt: null,
+      lastSessionId: null,
     });
   },
   focusAgain: (durationSec) => {
@@ -257,6 +261,7 @@ export const timerSlice: Slice<TimerSlice> = (set, get) => ({
       elapsedSec: 0,
       ...run(false),
       focusStartedAt: null,
+      lastSessionId: null,
     });
   },
   stopAllSessions: () => {

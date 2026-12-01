@@ -267,9 +267,17 @@ export function startSync(uid: string, onReady?: () => void): () => void {
     }
   });
 
+  const onVisibility = () => {
+    if (typeof document !== 'undefined' && document.visibilityState === 'hidden' && timer) {
+      push();
+    }
+  };
+  if (typeof document !== 'undefined') document.addEventListener('visibilitychange', onVisibility);
+
   return () => {
     stopped = true;
     if (timer) clearTimeout(timer);
+    if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisibility);
     unsubs.forEach((u) => u());
     unsubStore();
   };

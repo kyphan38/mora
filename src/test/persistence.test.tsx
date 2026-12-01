@@ -148,6 +148,37 @@ describe('initPersistence', () => {
     expect(loaded!.sessions[0].id).toBe('new-s');
     h.unsubscribe();
   });
+
+  it('persists and hydrates lastSessionId', async () => {
+    const adapter = createMemoryAdapter();
+    const h = await initPersistence(adapter, { debounceMs: 0 });
+    useStore.setState({ phase: 'review', sessionActive: true, lastSessionId: 's-review' });
+    await h.saveNow();
+    h.unsubscribe();
+    useStore.setState(useStore.getInitialState());
+
+    const h2 = await initPersistence(adapter, { debounceMs: 0 });
+    expect(useStore.getState().phase).toBe('review');
+    expect(useStore.getState().lastSessionId).toBe('s-review');
+    h2.unsubscribe();
+  });
+
+  it('flushes throttled elapsedSec synchronously on pagehide and visibilitychange', async () => {
+    const adapter = createMemoryAdapter();
+    const h = await initPersistence(adapter, { debounceMs: 500 });
+    useStore.setState({ elapsedSec: 120, isRunning: true });
+    window.dispatchEvent(new Event('pagehide'));
+    let loaded = await adapter.load();
+    expect(loaded?.elapsedSec).toBe(120);
+
+    useStore.setState({ elapsedSec: 245 });
+    Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+    loaded = await adapter.load();
+    expect(loaded?.elapsedSec).toBe(245);
+    Object.defineProperty(document, 'visibilityState', { value: 'visible', configurable: true });
+    h.unsubscribe();
+  });
 });
 
 describe('import side-effect free', () => {

@@ -53,6 +53,21 @@ export async function initPersistence(
     }
   };
 
+  const flushSync = () => {
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+    lastSaveAt = Date.now();
+    try {
+      const payload = toPersisted(useStore.getState());
+      if (a.saveSync) a.saveSync(payload);
+      else void a.save(payload);
+    } catch {
+      // swallow
+    }
+  };
+
   const unsub = useStore.subscribe((state, prev) => {
     // The clock changes every second; writing the file that often is wasteful.
     // Clock-only changes are saved at most every CLOCK_SAVE_MS.
@@ -65,11 +80,19 @@ export async function initPersistence(
     }
   });
 
+  const onVisibility = () => {
+    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') flushSync();
+  };
+  const onPageHide = () => flushSync();
+  if (typeof document !== 'undefined') document.addEventListener('visibilitychange', onVisibility);
+  if (typeof window !== 'undefined') window.addEventListener('pagehide', onPageHide);
 
   return {
     unsubscribe: () => {
       if (timer) clearTimeout(timer);
       unsub();
+      if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisibility);
+      if (typeof window !== 'undefined') window.removeEventListener('pagehide', onPageHide);
     },
     saveNow: async () => {
       if (timer) clearTimeout(timer);

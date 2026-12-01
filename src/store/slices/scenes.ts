@@ -27,6 +27,12 @@ export const scenesSlice: Slice<ScenesSlice> = (set, get) => ({
   setCorner: (corner) => set({ corner }),
   userScenes: [],
   userTracks: [],
+  sceneUpload: null,
+  sceneUploadError: null,
+  setSceneUpload: (sceneUpload) => set({ sceneUpload }),
+  setSceneUploadProgress: (progress) =>
+    set((s) => (s.sceneUpload ? { sceneUpload: { ...s.sceneUpload, progress } } : {})),
+  setSceneUploadError: (sceneUploadError) => set({ sceneUploadError }),
   hiddenScenes: [],
   toggleHiddenScene: (id) =>
     set((s) => ({ hiddenScenes: s.hiddenScenes.includes(id) ? s.hiddenScenes.filter((x) => x !== id) : [...s.hiddenScenes, id] })),

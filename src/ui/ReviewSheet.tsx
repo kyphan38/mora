@@ -22,14 +22,19 @@ export function ReviewSheet({ open }: { open: boolean }) {
   // Name of the task marked done here; empty until then.
   const [doneName, setDoneName] = useState('');
   const [pickDuration, setPickDuration] = useState(false);
-  const [note, setNote] = useState('');
+  const [note, setNote] = useState(() =>
+    lastSessionId ? (useStore.getState().sessions.find((x) => x.id === lastSessionId)?.note ?? '') : '',
+  );
   useEffect(() => {
     if (open) {
       setDoneName('');
       setPickDuration(false);
-      setNote('');
+      const saved = lastSessionId
+        ? (useStore.getState().sessions.find((x) => x.id === lastSessionId)?.note ?? '')
+        : '';
+      setNote(saved);
     }
-  }, [open]);
+  }, [open, lastSessionId]);
 
   const breakMin = Math.round((longBreak ? longBreakForSeconds(lastFocusSec) : breakForSeconds(lastFocusSec)) / 60);
   const line = doneName ? `${doneName} · done` : (active?.name ?? NO_TASK_NAME);

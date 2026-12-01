@@ -65,6 +65,7 @@ export interface AppStore {
     phase?: Phase;
     lastFocusSec?: number;
     focusStartedAt?: number | null;
+    lastSessionId?: string | null;
     notes?: Note[];
     cycleCount?: number;
     longBreak?: boolean;
@@ -120,9 +121,21 @@ export interface AppStore {
   cycleCount: number;
   /** The current or next break is a long one. */
   longBreak: boolean;
-  /** Session logged by the last review, so the sheet can attach a note to it. Not persisted. */
+  /** Session logged by the last review, so the sheet can attach a note to it. */
   lastSessionId: string | null;
   setCustomDuration: (minutes: number) => void;
+
+  /** Active background upload state (survives SoundSheet close during the session). */
+  sceneUpload: { name: string; progress: number; cancel: () => void } | null;
+  sceneUploadError: string | null;
+  setSceneUpload: (u: { name: string; progress: number; cancel: () => void } | null) => void;
+  setSceneUploadProgress: (progress: number) => void;
+  setSceneUploadError: (err: string | null) => void;
+  musicUpload: { name: string; progress: number; cancel: () => void } | null;
+  musicUploadError: string | null;
+  setMusicUpload: (u: { name: string; progress: number; cancel: () => void } | null) => void;
+  setMusicUploadProgress: (progress: number) => void;
+  setMusicUploadError: (err: string | null) => void;
 
   notes: Note[];
   addNote: (text: string) => void;
@@ -193,8 +206,8 @@ export type { Phase, LogiLink };
 /** One part of the store; `set` and `get` see the whole store. */
 export type Slice<T> = StateCreator<AppStore, [], [], T>;
 
-export type SoundSlice = Pick<AppStore, 'sound' | 'customTracks' | 'setAmbient' | 'setMusicStyle' | 'setAmbientVolume' | 'setMusicVolume' | 'setIdleTrack' | 'setIdleVolume' | 'addCustomTrack' | 'selectCustomTrack' | 'removeCustomTrack' | 'muted' | 'setMuted'>;
-export type ScenesSlice = Pick<AppStore, 'screen' | 'corner' | 'roomBackground' | 'setRoomBackground' | 'randomScene' | 'setScreen' | 'setCorner' | 'userScenes' | 'userTracks' | 'hiddenScenes' | 'toggleHiddenScene' | 'showAllScenes' | 'sceneByTime' | 'setSceneByTime' | 'sceneForTime'>;
+export type SoundSlice = Pick<AppStore, 'sound' | 'customTracks' | 'setAmbient' | 'setMusicStyle' | 'setAmbientVolume' | 'setMusicVolume' | 'setIdleTrack' | 'setIdleVolume' | 'addCustomTrack' | 'selectCustomTrack' | 'removeCustomTrack' | 'muted' | 'setMuted' | 'musicUpload' | 'musicUploadError' | 'setMusicUpload' | 'setMusicUploadProgress' | 'setMusicUploadError'>;
+export type ScenesSlice = Pick<AppStore, 'screen' | 'corner' | 'roomBackground' | 'setRoomBackground' | 'randomScene' | 'setScreen' | 'setCorner' | 'userScenes' | 'userTracks' | 'hiddenScenes' | 'toggleHiddenScene' | 'showAllScenes' | 'sceneByTime' | 'setSceneByTime' | 'sceneForTime' | 'sceneUpload' | 'sceneUploadError' | 'setSceneUpload' | 'setSceneUploadProgress' | 'setSceneUploadError'>;
 export type TasksSlice = Pick<AppStore, 'tasks' | 'activeTaskId' | 'addTask' | 'removeTask' | 'restoreTask' | 'reorderTasks' | 'activeTask' | 'pickTask' | 'startTask' | 'resetDay' | 'toggleTask' | 'clearCompletedTasks' | 'setTaskKind' | 'setTaskNext' | 'notes' | 'addNote' | 'removeNote' | 'noteToTask'>;
 export type TimerSlice = Pick<AppStore, 'setup' | 'setDuration' | 'setCustomDuration' | 'elapsedSec' | 'isRunning' | 'sessionActive' | 'phase' | 'lastFocusSec' | 'autoContinue' | 'runSyncAt' | 'focusStartedAt' | 'lastEvent' | 'cycleCount' | 'longBreak' | 'lastSessionId' | 'completeActive' | 'stopActive' | 'startFocus' | 'setIsRunning' | 'togglePlay' | 'tickSession' | 'syncClock' | 'stopFocus' | 'setAutoContinue' | 'enterReview' | 'reviewMarkDone' | 'startBreak' | 'finishBreak' | 'focusAgain' | 'stopAllSessions'>;
 export type HistorySlice = Pick<AppStore, 'sessions' | 'clearSessions' | 'setSessionNote' | 'updateSession' | 'removeSession' | 'restoreSession' | 'dailyGoalMin' | 'setDailyGoal'>;

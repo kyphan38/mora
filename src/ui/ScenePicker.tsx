@@ -10,26 +10,27 @@ import { Label } from './Words';
 const TILE_TOOL =
   'text-[11px] text-faint opacity-0 transition-opacity hover:text-ink group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100';
 
-type Upload = { name: string; progress: number; cancel: () => void } | null;
-
 /** Default scenes (hide only) plus the owner's uploads (delete), and "add a scene". */
 export function ScenePicker() {
   const corner = useStore((s) => s.corner);
   const roomBackground = useStore((s) => s.roomBackground);
   const userScenes = useStore((s) => s.userScenes);
   const hidden = useStore((s) => s.hiddenScenes);
+  const upload = useStore((s) => s.sceneUpload);
+  const error = useStore((s) => s.sceneUploadError);
   const setCorner = useStore((s) => s.setCorner);
   const setRoomBackground = useStore((s) => s.setRoomBackground);
   const toggleHiddenScene = useStore((s) => s.toggleHiddenScene);
   const showAllScenes = useStore((s) => s.showAllScenes);
+  const setSceneUpload = useStore((s) => s.setSceneUpload);
+  const setSceneUploadProgress = useStore((s) => s.setSceneUploadProgress);
+  const setSceneUploadError = useStore((s) => s.setSceneUploadError);
   const uid = useAuth((s) => s.user?.uid ?? null);
   const canUpload = !!uid;
 
   const fileRef = useRef<HTMLInputElement>(null);
   const [picked, setPicked] = useState<File | null>(null);
   const [name, setName] = useState('');
-  const [upload, setUpload] = useState<Upload>(null);
-  const [error, setError] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
 
   const pick = (c: Corner) => {
@@ -38,26 +39,28 @@ export function ScenePicker() {
   };
 
   const start = async () => {
-    if (!picked || !uid) return;
+    if (!picked || !uid || useStore.getState().sceneUpload) return;
+    setSceneUploadError(null);
     const { uploadScene } = await import('../platform/sceneUpload');
-    const h = uploadScene(uid, picked, name, (p) => setUpload((u) => (u ? { ...u, progress: p } : u)));
-    setUpload({ name, progress: 0, cancel: h.cancel });
+    const h = uploadScene(uid, picked, name, (p) => setSceneUploadProgress(p));
+    const entry = { name, progress: 0, cancel: h.cancel };
+    setSceneUpload(entry);
     setPicked(null);
     try {
       const scene = await h.done;
       pick(cornerFromUserScene(scene));
     } catch (e) {
       const code = (e as { code?: string }).code;
-      if (code !== 'storage/canceled') setError('Upload failed. Try again.');
+      if (code !== 'storage/canceled') setSceneUploadError('Upload failed. Try again.');
     } finally {
-      setUpload(null);
+      if (useStore.getState().sceneUpload === entry) setSceneUpload(null);
     }
   };
 
   const remove = async (s: UserScene) => {
     if (!uid) return;
     const { deleteScene } = await import('../platform/sceneUpload');
-    await deleteScene(uid, s).catch(() => setError('Could not delete. Try again.'));
+    await deleteScene(uid, s).catch(() => setSceneUploadError('Could not delete. Try again.'));
     setConfirmDelete(null);
   };
 
@@ -178,7 +181,7 @@ export function ScenePicker() {
           if (!file) return;
           const { checkSceneFile } = await import('../platform/sceneUpload');
           const problem = checkSceneFile(file);
-          setError(problem);
+          setSceneUploadError(problem);
           if (problem) return;
           setName(file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').slice(0, 80));
           setPicked(file);
