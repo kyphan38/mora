@@ -49,14 +49,15 @@ export function Ring({
   const boxRef = useRef<HTMLDivElement>(null);
   const last = useRef(0);
   const [dragging, setDragging] = useState(false);
-  const [ripple, setRipple] = useState(false);
+  // The ripple shows until the timer marks this settleKey as done.
+  const [rippledKey, setRippledKey] = useState(0);
+  const ripple = settleKey !== rippledKey;
 
   useEffect(() => {
-    if (settleKey === 0) return;
-    setRipple(true);
-    const t = setTimeout(() => setRipple(false), 900);
+    if (settleKey === rippledKey) return;
+    const t = setTimeout(() => setRippledKey(settleKey), 900);
     return () => clearTimeout(t);
-  }, [settleKey]);
+  }, [settleKey, rippledKey]);
 
   const showDrag = !!adjust && dragging;
   const p = Math.max(0, Math.min(1, showDrag ? adjust.minutes / RING_MAX_MIN : progress));

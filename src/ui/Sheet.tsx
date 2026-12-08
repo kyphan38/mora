@@ -38,10 +38,11 @@ export function Sheet({
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   // After a swipe the panel is already off screen; skip the normal exit animation.
   const [swiped, setSwiped] = useState(false);
-
-  useEffect(() => {
+  const [wasOpen, setWasOpen] = useState(open);
+  if (wasOpen !== open) {
+    setWasOpen(open);
     if (open) setSwiped(false);
-  }, [open]);
+  }
 
   useEffect(
     () => () => {

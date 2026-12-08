@@ -1,22 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { reducedMotion } from '../hooks/usePresence';
 
 const ROLL_MS = 280;
 
 function Digit({ ch, roll }: { ch: string; roll: boolean }) {
   const [old, setOld] = useState<string | null>(null);
-  const prev = useRef(ch);
-
-  useEffect(() => {
-    if (prev.current === ch) return;
-    const from = prev.current;
-    prev.current = ch;
-    if (!roll || reducedMotion()) {
-      setOld(null);
-      return;
-    }
-    setOld(from);
-  }, [ch, roll]);
+  const [prev, setPrev] = useState(ch);
+  if (prev !== ch) {
+    setPrev(ch);
+    setOld(roll && !reducedMotion() ? prev : null);
+  }
 
   // Own effect, so a re-render that changes `roll` cannot cancel the clean-up
   // and leave the old digit stuck on screen.
