@@ -12,17 +12,12 @@ export function reducedMotion(): boolean {
 export function usePresence(open: boolean, exitMs: number): { mounted: boolean; leaving: boolean } {
   const [mounted, setMounted] = useState(open);
   const instant = reducedMotion();
+  if (open && !mounted) setMounted(true);
 
   useEffect(() => {
-    if (open) {
-      setMounted(true);
-      return;
-    }
-    if (instant) {
-      setMounted(false);
-      return;
-    }
-    const t = setTimeout(() => setMounted(false), exitMs);
+    if (open) return;
+    // With reduced motion the return value already ignores `mounted`.
+    const t = setTimeout(() => setMounted(false), instant ? 0 : exitMs);
     return () => clearTimeout(t);
   }, [open, exitMs, instant]);
 

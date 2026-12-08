@@ -8,6 +8,7 @@ import { reducedMotion } from './usePresence';
 export function useFlip(order: string[]) {
   const nodes = useRef(new Map<string, HTMLElement>());
   const last = useRef(new Map<string, number>());
+  const orderKey = order.join('|');
 
   useLayoutEffect(() => {
     const next = new Map<string, number>();
@@ -24,7 +25,7 @@ export function useFlip(order: string[]) {
       });
     }
     last.current = next;
-  }, [order.join('|')]);
+  }, [orderKey]);
 
   return (id: string) => (el: HTMLElement | null) => {
     if (el) nodes.current.set(id, el);
