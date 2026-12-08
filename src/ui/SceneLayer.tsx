@@ -22,8 +22,8 @@ export function SceneLayer({ corner, visible }: { corner: Corner; visible: boole
   const still = useIdle(4000, watching);
   useParallax(shift, visible && !still);
 
+  if (layers[layers.length - 1]?.id !== corner.id) setLayers([...layers.slice(-1), corner]);
   useEffect(() => {
-    setLayers((prev) => (prev[prev.length - 1]?.id === corner.id ? prev : [...prev.slice(-1), corner]));
     const t = setTimeout(() => setLayers((prev) => prev.slice(-1)), CROSSFADE_MS + 100);
     return () => clearTimeout(t);
   }, [corner]);
@@ -58,7 +58,11 @@ function SceneSlide({ corner, top, playVideo }: { corner: Corner; top: boolean; 
   // when saved; the first play streams and saves in the background.
   const portrait = usePortrait();
   const videoSrc = useCachedMedia(playVideo && !corner.still ? sceneVideo(corner, portrait) : null);
-  useEffect(() => setVideoOn(false), [videoSrc]);
+  const [playingSrc, setPlayingSrc] = useState(videoSrc);
+  if (playingSrc !== videoSrc) {
+    setPlayingSrc(videoSrc);
+    setVideoOn(false);
+  }
 
   return (
     <div className={`absolute inset-0 ${top ? 'scene-in' : ''}`}>

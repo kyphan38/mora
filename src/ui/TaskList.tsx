@@ -14,10 +14,10 @@ const ROW_TOOL =
 
 // True once `done` has changed while mounted, so rows that are done on open show no effect.
 function useChanged(done: boolean) {
-  const first = useRef(done);
-  const changed = useRef(false);
-  if (done !== first.current) changed.current = true;
-  return changed.current;
+  const [first] = useState(done);
+  const [changed, setChanged] = useState(false);
+  if (!changed && done !== first) setChanged(true);
+  return changed || done !== first;
 }
 
 function TaskCheck({ done, onToggle, name }: { done: boolean; onToggle: () => void; name: string }) {

@@ -40,9 +40,7 @@ function MoraApp() {
   const scene = roomBackground === 'scene' && corner ? corner : null;
   // Stay mounted once a scene was shown, so switching to plain can fade out.
   const [shown, setShown] = useState<Corner | null>(scene);
-  useEffect(() => {
-    if (scene) setShown(scene);
-  }, [scene]);
+  if (scene && scene !== shown) setShown(scene);
   const back = () => withTransition('screen', () => setScreen('focus'));
 
   return (

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { currentTask, NO_TASK_NAME, useStore } from '../store/useStore';
 import { breakForSeconds, longBreakForSeconds, NEXT_DURATIONS } from '../core/pomodoro';
 import { Sheet } from './Sheet';
@@ -25,16 +25,16 @@ export function ReviewSheet({ open }: { open: boolean }) {
   const [note, setNote] = useState(() =>
     lastSessionId ? (useStore.getState().sessions.find((x) => x.id === lastSessionId)?.note ?? '') : '',
   );
-  useEffect(() => {
+  // Reset when the sheet opens or a new session lands while open.
+  const [seen, setSeen] = useState({ open, lastSessionId });
+  if (seen.open !== open || seen.lastSessionId !== lastSessionId) {
+    setSeen({ open, lastSessionId });
     if (open) {
       setDoneName('');
       setPickDuration(false);
-      const saved = lastSessionId
-        ? (useStore.getState().sessions.find((x) => x.id === lastSessionId)?.note ?? '')
-        : '';
-      setNote(saved);
+      setNote(lastSessionId ? (useStore.getState().sessions.find((x) => x.id === lastSessionId)?.note ?? '') : '');
     }
-  }, [open, lastSessionId]);
+  }
 
   const breakMin = Math.round((longBreak ? longBreakForSeconds(lastFocusSec) : breakForSeconds(lastFocusSec)) / 60);
   const line = doneName ? `${doneName} · done` : (active?.name ?? NO_TASK_NAME);

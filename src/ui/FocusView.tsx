@@ -121,9 +121,7 @@ export function FocusView() {
     if (active && phase === 'focus') setAskNext(active.id);
     stopFocus();
   };
-  useEffect(() => {
-    if (isRunning || active?.id !== askNext) setAskNext(null);
-  }, [isRunning, active?.id, askNext]);
+  if (askNext !== null && (isRunning || active?.id !== askNext)) setAskNext(null);
 
   // Step through the visible scenes; the name shows clearly for 2 seconds.
   const stepScene = (dir: 1 | -1) => {
