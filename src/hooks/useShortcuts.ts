@@ -1,11 +1,13 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 
 export type ShortcutMap = Record<string, () => void>;
 
 /** One-key shortcuts. Ignored while typing or when a modifier is held, so Cmd/Ctrl combos stay the OS's. */
 export function useShortcuts(map: ShortcutMap, enabled = true) {
   const ref = useRef(map);
-  ref.current = map;
+  useLayoutEffect(() => {
+    ref.current = map;
+  });
 
   useEffect(() => {
     if (!enabled) return;

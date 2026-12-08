@@ -5,10 +5,7 @@ export function useIdle(ms: number, enabled: boolean): boolean {
   const [idle, setIdle] = useState(false);
 
   useEffect(() => {
-    if (!enabled) {
-      setIdle(false);
-      return;
-    }
+    if (!enabled) return;
     let t = setTimeout(() => setIdle(true), ms);
     const wake = () => {
       setIdle(false);
@@ -20,8 +17,9 @@ export function useIdle(ms: number, enabled: boolean): boolean {
     return () => {
       clearTimeout(t);
       events.forEach((e) => window.removeEventListener(e, wake));
+      setIdle(false);
     };
   }, [ms, enabled]);
 
-  return idle;
+  return enabled && idle;
 }

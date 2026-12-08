@@ -7,10 +7,10 @@ import { cachedObjectUrl, saveForLater } from '../platform/mediaCache';
  * Returns null while checking, so the player does not start a download twice.
  */
 export function useCachedMedia(url: string | null): string | null {
-  const [src, setSrc] = useState<string | null>(null);
+  // Keyed by url, so a new url reads as null until its own copy is found.
+  const [found, setFound] = useState<{ url: string; src: string } | null>(null);
 
   useEffect(() => {
-    setSrc(null);
     if (!url) return;
     let alive = true;
     let objectUrl: string | null = null;
@@ -20,7 +20,7 @@ export function useCachedMedia(url: string | null): string | null {
         return;
       }
       objectUrl = local;
-      setSrc(local ?? url);
+      setFound({ url, src: local ?? url });
       if (!local) void saveForLater(url);
     });
     return () => {
@@ -29,5 +29,5 @@ export function useCachedMedia(url: string | null): string | null {
     };
   }, [url]);
 
-  return src;
+  return found && found.url === url ? found.src : null;
 }
