@@ -9,6 +9,8 @@ import { cachedObjectUrl, saveForLater } from '../platform/mediaCache';
 export function useCachedMedia(url: string | null): string | null {
   // Keyed by url, so a new url reads as null until its own copy is found.
   const [found, setFound] = useState<{ url: string; src: string } | null>(null);
+  // Drop it as soon as the url moves on: the cleanup below revokes its blob URL.
+  if (found && found.url !== url) setFound(null);
 
   useEffect(() => {
     if (!url) return;
