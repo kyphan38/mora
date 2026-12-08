@@ -15,13 +15,6 @@ export default defineConfig([
     rules: {
       // `{ _id, ...rest }` drops a field on purpose.
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_', ignoreRestSiblings: true }],
-      // React Compiler rules: warnings, as in cogi and noda. The hits are in the motion
-      // hooks and sheets; fix them one at a time with a visual check, not in bulk.
-      'react-hooks/set-state-in-effect': 'warn',
-      'react-hooks/refs': 'warn',
-      'react-hooks/immutability': 'warn',
-      'react-hooks/purity': 'warn',
-      'react-hooks/preserve-manual-memoization': 'warn',
     },
   },
   {
