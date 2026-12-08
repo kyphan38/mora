@@ -2,7 +2,7 @@
 
 A quiet focus timer for one user. Web app + PWA only (the Tauri desktop
 build was removed 2026-10-18). Google sign-in, data synced with Firebase.
-Plan and decisions: `PLAN-improve.md`.
+Plan and decisions: `docs/plans/done/PLAN-improve.md`.
 
 ## Stack
 
@@ -167,7 +167,7 @@ https (proxied by `vercel.json` to `kyphan38-mora-app.firebaseapp.com`) so
 iPhone Safari sign-in works. Rules: edit `firestore.rules.template`, run
 `npm run rules`, deploy with `firebase deploy --only firestore:rules`.
 Emulators: `npm run emu`, then `npm run dev:emu`. Tests mock
-`platform/auth` in `src/test/setup.ts`. Plan: `PLAN-sync.md`.
+`platform/auth` in `src/test/setup.ts`. Plan: `docs/plans/done/PLAN-sync.md`.
 
 ## Cloud sync
 
@@ -202,7 +202,7 @@ Firebase project kyphan38-mora-app (env `VITE_FIREBASE_*`, `VITE_ALLOWED_USER_EM
 
 ## Link to logi
 
-Live (PLAN-live-logi.md), off by default (the `logi` word on the bottom bar, synced per account): every run of the clock has a `runId`.
+Live (docs/plans/done/PLAN-live-logi.md), off by default (the `logi` word on the bottom bar, synced per account): every run of the clock has a `runId`.
 Function `liveToLogi` watches `live/current` and calls logi
 `/api/ingest/mora/live` start/stop (one logi record `mora_<runId>` per
 run, token `MORA_INGEST_TOKEN`). Stopping a mora record in logi triggers
