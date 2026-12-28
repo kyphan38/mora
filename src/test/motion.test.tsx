@@ -76,7 +76,7 @@ describe('sheet swipe down', () => {
       vi.advanceTimersByTime(300);
     });
     expect(onClose).not.toHaveBeenCalled();
-    expect(panel.style.transform).toBe('translateY(0)');
+    expect(panel.style.transform).toMatch(/^translateY\(0(px)?\)$/);
   });
 
   it('has no handle without onClose', () => {

@@ -23,7 +23,7 @@ beforeEach(() => {
   fake = fakeCaches();
   vi.stubGlobal('caches', fake.caches);
   vi.stubGlobal('localStorage', memoryStorage());
-  vi.stubGlobal('URL', { ...URL, createObjectURL: () => 'blob:local', revokeObjectURL: () => {} });
+  vi.stubGlobal('URL', class extends URL { static createObjectURL = () => 'blob:local'; static revokeObjectURL = () => {}; });
 });
 
 afterEach(() => vi.unstubAllGlobals());

@@ -4,6 +4,9 @@ import App from '../App';
 import { useStore } from '../store/useStore';
 import type { UserTrack } from '../types';
 
+// Firestore sync loads on demand and has no config here.
+vi.mock('../hooks/useCloudSync', () => ({ useCloudSync: () => {} }));
+
 const uploadTrack = vi.fn();
 const deleteTrack = vi.fn();
 vi.mock('../store/trackUpload', () => ({ uploadTrack: (...a: unknown[]) => uploadTrack(...a), deleteTrack: (...a: unknown[]) => deleteTrack(...a) }));

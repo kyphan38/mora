@@ -1,4 +1,4 @@
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 import { vi } from 'vitest';
 
 // Most tests are about the app behind the sign-in gate: start signed in and
@@ -30,4 +30,10 @@ if (typeof window !== 'undefined' && !('PointerEvent' in window)) {
     }
   }
   Object.defineProperty(window, 'PointerEvent', { value: PointerEventPolyfill, configurable: true });
+}
+
+// Without matchMedia the app skips exit animations (usePresence), so a closed sheet is gone at
+// once. Tests about motion stub their own.
+if (typeof window !== 'undefined') {
+  Object.defineProperty(window, 'matchMedia', { value: undefined, configurable: true, writable: true });
 }

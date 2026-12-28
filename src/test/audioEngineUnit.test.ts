@@ -21,7 +21,7 @@ describe('AudioEngine unit tests', () => {
     originalUserAgent = window.navigator.userAgent;
 
     // Stub Audio
-    (window as any).Audio = vi.fn().mockImplementation(() => new MockHTMLAudioElement());
+    (window as any).Audio = vi.fn().mockImplementation(function () { return new MockHTMLAudioElement(); });
 
     // Stub UserAgent to bypass jsdom check
     Object.defineProperty(window.navigator, 'userAgent', {
