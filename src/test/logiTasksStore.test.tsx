@@ -73,7 +73,7 @@ describe('task sheet', () => {
     render(<TaskList />);
     expect(screen.getByTestId('task-summary').textContent).toContain('1 of 3 done');
     expect(screen.getByLabelText('Planned time left').textContent).toBe('2h 20m left');
-    expect(screen.getByTestId('task-progress').style.transform).toBe(`scaleX(${1 / 3})`);
+    expect(screen.getByTestId('task-progress').style.transform).toMatch(/^scaleX\(0\.3333/);
     expect(screen.getAllByTestId('task-meta').map((m) => m.textContent)).toEqual([
       'learn',
       'now learn · 50m · logi · Morning',

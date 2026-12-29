@@ -171,7 +171,7 @@ describe('history', () => {
   it('export csv makes a file', () => {
     seed();
     const create = vi.fn(() => 'blob:x');
-    vi.stubGlobal('URL', { ...URL, createObjectURL: create, revokeObjectURL: vi.fn() });
+    vi.stubGlobal('URL', class extends URL { static createObjectURL = create; static revokeObjectURL = vi.fn(); });
     render(<App />);
     fireEvent.click(screen.getByText('csv'));
     expect(create).toHaveBeenCalledTimes(1);

@@ -23,7 +23,7 @@ beforeEach(() => {
   vi.useFakeTimers();
   resetAudioEngineInstanceForTest();
   made = [];
-  vi.stubGlobal('Audio', vi.fn(() => {
+  vi.stubGlobal('Audio', vi.fn(function () {
     const a = new FakeAudio();
     made.push(a);
     return a;
