@@ -7,8 +7,6 @@ import { CORNERS } from '../data/corners';
 import { sceneVideoUrl, mediaUrl, sceneVideo, sceneImage } from '../data/sceneManifest';
 import { resetCustomTrackDbForTest } from '../platform/customTrackDb';
 
-// Firestore sync loads on demand and has no config here.
-vi.mock('../hooks/useCloudSync', () => ({ useCloudSync: () => {} }));
 
 const st = () => useStore.getState();
 

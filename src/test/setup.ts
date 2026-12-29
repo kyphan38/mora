@@ -20,6 +20,10 @@ vi.mock('../platform/auth', async () => {
   };
 });
 
+// Firestore sync loads on demand. A test that ends first would leave it loading after its
+// environment is gone, which fails the run now and then.
+vi.mock('../hooks/useCloudSync', () => ({ useCloudSync: () => {} }));
+
 // jsdom has no PointerEvent, so button/clientX/pointerId would be dropped.
 if (typeof window !== 'undefined' && !('PointerEvent' in window)) {
   class PointerEventPolyfill extends MouseEvent {
