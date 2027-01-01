@@ -7,5 +7,5 @@ npm install
 npm run dev
 ```
 
-Web app + PWA at https://mora.kyphan38.com (Vercel).
+Web app + PWA on Vercel.
 How the code is laid out: `context.md`.
